@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+    <html lang="ru">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Velik Studio — Flask App</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+      <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+    </head>
+    <body>
+      <div class="background">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo">V</div>
+          <div>
+            <h1>Velik Studio</h1>
+            <p>Flask / HTML / CSS / JS</p>
+          </div>
+        </div>
+
+        <nav class="tabs">
+          <button class="tab active" data-tab="home">🏠 Главная</button>
+          <button class="tab" data-tab="projects">🚀 Проекты</button>
+          <button class="tab" data-tab="stats">📊 Статистика</button>
+          <button class="tab" data-tab="notes">📝 Заметки</button>
+          <button class="tab" data-tab="contact">📩 Контакты</button>
+        </nav>
+
+        <div class="profile-card">
+          <div class="avatar">EB</div>
+          <div>
+            <strong>Admin Panel</strong>
+            <span>online</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section id="home" class="page active">
+          <div class="hero glass">
+            <div>
+              <p class="eyebrow">Modern Flask Website</p>
+              <h2>Красивый сайт с несколькими вкладками</h2>
+              <p class="hero-text">
+                Это готовый мини‑проект на Python Flask: современный интерфейс,
+                вкладки, API, заметки, статистика и адаптивный дизайн.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-btn" data-open-tab="projects">Смотреть проекты</button>
+                <button class="ghost-btn" data-open-tab="notes">Добавить заметку</button>
+              </div>
+            </div>
+
+            <div class="terminal">
+              <div class="terminal-top">
+                <span></span><span></span><span></span>
+              </div>
+              <pre><code>python -m venv venv
+pip install -r requirements.txt
+python app.py</code></pre>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature glass">
+              <h3>⚡ Быстрый</h3>
+              <p>Лёгкий Flask backend и чистый frontend без лишних библиотек.</p>
+            </article>
+            <article class="feature glass">
+              <h3>🎨 Красивый</h3>
+              <p>Glassmorphism, градиенты, анимации, тени и адаптивная сетка.</p>
+            </article>
+            <article class="feature glass">
+              <h3>🧠 Практичный</h3>
+              <p>Есть API, сохранение заметок в JSON и форма обратной связи.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="projects" class="page">
+          <div class="section-title">
+            <p class="eyebrow">Portfolio</p>
+            <h2>Проекты</h2>
+          </div>
+
+          <div class="project-grid">
+            <article class="project-card glass">
+              <div class="project-icon">🌐</div>
+              <h3>Landing Page</h3>
+              <p>Адаптивный сайт для компании или личного портфолио.</p>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>Flask</span></div>
+            </article>
+
+            <article class="project-card glass">
+              <div class="project-icon">📦</div>
+              <h3>Mini CRM</h3>
+              <p>Панель для клиентов, задач, заметок и статистики.</p>
+              <div class="tags"><span>Python</span><span>JSON</span><span>API</span></div>
+            </article>
+
+            <article class="project-card glass">
+              <div class="project-icon">🔐</div>
+              <h3>Security Dashboard</h3>
+              <p>Красивый интерфейс для мониторинга серверов и алертов.</p>
+              <div class="tags"><span>DevOps</span><span>UI</span><span>Stats</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="stats" class="page">
+          <div class="section-title">
+            <p class="eyebrow">Live data</p>
+            <h2>Статистика из Python API</h2>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card glass">
+              <span>Проекты</span>
+              <strong id="stat-projects">—</strong>
+            </article>
+            <article class="stat-card glass">
+              <span>Задачи</span>
+              <strong id="stat-tasks">—</strong>
+            </article>
+            <article class="stat-card glass">
+              <span>Uptime</span>
+              <strong id="stat-uptime">—</strong>
+            </article>
+            <article class="stat-card glass">
+              <span>Клиенты</span>
+              <strong id="stat-clients">—</strong>
+            </article>
+          </div>
+
+          <div class="glass chart-card">
+            <h3>Прогресс навыков</h3>
+
+            <div class="skill">
+              <div><span>HTML</span><b>92%</b></div>
+              <div class="bar"><i style="width: 92%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div><span>CSS</span><b>88%</b></div>
+              <div class="bar"><i style="width: 88%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div><span>Python Flask</span><b>81%</b></div>
+              <div class="bar"><i style="width: 81%"></i></div>
+            </div>
+
+            <div class="skill">
+              <div><span>JavaScript</span><b>74%</b></div>
+              <div class="bar"><i style="width: 74%"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="notes" class="page">
+          <div class="section-title">
+            <p class="eyebrow">JSON storage</p>
+            <h2>Заметки</h2>
+          </div>
+
+          <div class="notes-layout">
+            <form id="note-form" class="glass form-card">
+              <h3>Новая заметка</h3>
+              <label>
+                Заголовок
+                <input id="note-title" type="text" placeholder="Например: идея сайта" />
+              </label>
+              <label>
+                Текст
+                <textarea id="note-text" placeholder="Напиши заметку..."></textarea>
+              </label>
+              <button class="primary-btn" type="submit">Сохранить</button>
+              <p id="note-error" class="error"></p>
+            </form>
+
+            <div id="notes-list" class="notes-list"></div>
+          </div>
+        </section>
+
+        <section id="contact" class="page">
+          <div class="section-title">
+            <p class="eyebrow">Contact</p>
+            <h2>Форма связи</h2>
+          </div>
+
+          <form id="contact-form" class="glass contact-card">
+            <label>
+              Имя
+              <input id="contact-name" type="text" placeholder="Твоё имя" />
+            </label>
+            <label>
+              Email
+              <input id="contact-email" type="email" placeholder="you@example.com" />
+            </label>
+            <label>
+              Сообщение
+              <textarea id="contact-message" placeholder="Напиши сообщение..."></textarea>
+            </label>
+            <button class="primary-btn" type="submit">Отправить</button>
+            <p id="contact-result" class="success"></p>
+          </form>
+        </section>
+      </main>
+    </body>
+    </html>
