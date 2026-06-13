@@ -1,0 +1,50 @@
+name: Docker CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  docker-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Check Docker Compose
+        run: docker compose config
+
+      - name: Build and start
+        run: docker compose up -d --build
+
+      - name: Wait for website
+        run: |
+          for i in {1..30}; do
+            if curl -f http://localhost:8082/api/stats; then
+              echo "Website works"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          docker compose logs
+          exit 1
+
+      - name: Test home page
+        run: curl -f http://localhost:8082/
+
+      - name: Show logs
+        if: always()
+        run: docker compose logs
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down
